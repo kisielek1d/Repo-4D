@@ -3,7 +3,6 @@
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
              x:Class="VocabularyFlashcardsMauiApp.MainPage"
              BackgroundColor="{AppThemeBinding Light={StaticResource White}, Dark={StaticResource Black}}">
-
     <VerticalStackLayout Spacing="25" Padding="30" VerticalOptions="Center">
         <Label Text="Fiszki do nauki słówek"
                FontSize="24"
@@ -13,21 +12,23 @@
                       ItemsSource="{Binding Flashcards}"
                       CurrentItemChanged="OnCurrentItemChanged"
                       HeightRequest="150"
+                      HorizontalOptions="Center"
+                      WidthRequest="300"
                       IndicatorView="IndicatorView">
             <CarouselView.ItemTemplate>
                 <DataTemplate>
-                    <Border Stroke="Gray"
-                            StrokeThickness="1"
-                            StrokeShape="RoundRectangle 10"
-                            Margin="10"
-                            BackgroundColor="{AppThemeBinding Light={StaticResource LightGray}, Dark={StaticResource DarkGray}}">
-                        <VerticalStackLayout VerticalOptions="Center" HorizontalOptions="Center">
-                            <Label Text="{Binding English}"
-                                   FontSize="32"
-                                   FontAttributes="Bold"
-                                   HorizontalOptions="Center" />
-                        </VerticalStackLayout>
-                    </Border>
+                    <ContentView Padding="10">
+                        <Border Stroke="Gray"
+                                StrokeThickness="1"
+                                StrokeShape="RoundRectangle 10">
+                            <VerticalStackLayout VerticalOptions="Center" HorizontalOptions="Center">
+                                <Label Text="{Binding English}"
+                                       FontSize="32"
+                                       FontAttributes="Bold"
+                                       HorizontalOptions="Center" />
+                            </VerticalStackLayout>
+                        </Border>
+                    </ContentView>
                 </DataTemplate>
             </CarouselView.ItemTemplate>
         </CarouselView>
@@ -39,7 +40,7 @@
                 Clicked="OnShowTranslationClicked"
                 HorizontalOptions="Center" />
         <Label x:Name="TranslationLabel"
-               Text=""
+               Text="fg"
                FontSize="22"
                HorizontalOptions="Center"
                TextColor="{StaticResource Primary}" />

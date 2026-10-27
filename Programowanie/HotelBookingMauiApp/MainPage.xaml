@@ -17,7 +17,6 @@
                 <Label Text="Data przyjazdu:"/>
                 <DatePicker x:Name="ArrivalDatePicker"/>
             </VerticalStackLayout>
-
             <VerticalStackLayout Spacing="5">
                 <Label Text="Liczba nocy:"/>
                 <HorizontalStackLayout Spacing="15">
@@ -30,7 +29,6 @@
                            FontSize="13"/>
                 </HorizontalStackLayout>
             </VerticalStackLayout>
-
             <VerticalStackLayout Spacing="5">
                 <Label Text="Liczba osób:"/>
                 <HorizontalStackLayout Spacing="15">
@@ -43,13 +41,11 @@
                            FontSize="16"/>
                 </HorizontalStackLayout>
             </VerticalStackLayout>
-
             <VerticalStackLayout Spacing="5">
                 <Label Text="Rodzaj pokoju:"/>
                 <Picker x:Name="RoomPicker" 
                         Title="Wybierz pokój">
                     <Picker.ItemsSource>
-
                         <x:Array Type="{x:Type x:String}">
                             <x:String>Pokój jednoosobowy (200 zł / noc)</x:String>
                             <x:String>Pokój dwuosobowy (300 zł / noc)</x:String>
@@ -58,19 +54,16 @@
                     </Picker.ItemsSource>
                 </Picker>
             </VerticalStackLayout>
-
             <HorizontalStackLayout Spacing="10">
                 <Switch x:Name="BreakfastSwitch"/>
                 <Label Text="Śniadanie (+40 zł / os. / noc)" 
                        VerticalOptions="Center"/>
             </HorizontalStackLayout>
-
             <HorizontalStackLayout Spacing="10">
                 <CheckBox x:Name="ParkingCheckBox"/>
                 <Label Text="Miejsce parkingowe (+30 zł / noc)" 
                        VerticalOptions="Center"/>
             </HorizontalStackLayout>
-
             <Button Text="Oblicz koszt" 
                     Clicked="OnCalculateClicked" 
                     BackgroundColor="Purple" 

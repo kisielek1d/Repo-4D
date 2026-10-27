@@ -49,6 +49,9 @@ namespace HotelBookingMauiApp
         public MainPage()
         {
             InitializeComponent();
+
+            ArrivalDatePicker.MinimumDate = DateTime.Today;
+            ArrivalDatePicker.Date = DateTime.Today;
         }
 
         private void OnCalculateClicked(object sender, EventArgs e)
