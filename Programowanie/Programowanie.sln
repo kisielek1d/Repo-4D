@@ -135,7 +135,7 @@ Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "ConvertersMauiApp", "Conver
 EndProject
 Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "01. Zadania konwerter", "01. Zadania konwerter", "{9912E7AD-0356-48D4-9C97-3D55B9F5ABED}"
 EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "ConvertorsPracticeMauiApp", "ConvertorsPracticeMauiApp\ConvertorsPracticeMauiApp.csproj", "{D360860D-86F1-4856-A8E4-038834138EB0}"
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "ConvertersPracticeMauiApp", "ConvertorsPracticeMauiApp\ConvertersPracticeMauiApp.csproj", "{D360860D-86F1-4856-A8E4-038834138EB0}"
 EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
