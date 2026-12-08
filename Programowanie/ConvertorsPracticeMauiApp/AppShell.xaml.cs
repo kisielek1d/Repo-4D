@@ -1,4 +1,4 @@
-﻿namespace ConvertorsPracticeMauiApp
+﻿namespace ConvertersPracticeMauiApp
 {
     public partial class AppShell : Shell
     {

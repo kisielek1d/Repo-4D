@@ -1,6 +1,6 @@
 ﻿using Microsoft.Extensions.Logging;
 
-namespace ConvertorsPracticeMauiApp
+namespace ConvertersPracticeMauiApp
 {
     public static class MauiProgram
     {

@@ -1,7 +1,7 @@
 ﻿using Android.App;
 using Android.Runtime;
 
-namespace ConvertorsPracticeMauiApp
+namespace ConvertersPracticeMauiApp
 {
     [Application]
     public class MainApplication : MauiApplication

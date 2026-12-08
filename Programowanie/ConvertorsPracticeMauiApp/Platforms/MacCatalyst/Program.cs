@@ -1,7 +1,7 @@
 ﻿using ObjCRuntime;
 using UIKit;
 
-namespace ConvertorsPracticeMauiApp
+namespace ConvertersPracticeMauiApp
 {
     public class Program
     {

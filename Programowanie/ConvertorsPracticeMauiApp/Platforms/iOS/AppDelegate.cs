@@ -1,6 +1,6 @@
 ﻿using Foundation;
 
-namespace ConvertorsPracticeMauiApp
+namespace ConvertersPracticeMauiApp
 {
     [Register("AppDelegate")]
     public class AppDelegate : MauiUIApplicationDelegate

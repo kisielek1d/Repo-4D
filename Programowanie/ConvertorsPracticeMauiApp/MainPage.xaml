@@ -1,74 +1,120 @@
-﻿<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="ConvertersPracticeMauiApp.MainPage"
              xmlns:converters="clr-namespace:ConvertersPracticeMauiApp.Converters"
-             x:Class="ConvertersPracticeMauiApp.MainPage">
+             x:Name="rootPage"
+             BindingContext="{x:Reference rootPage}">
+
     <ContentPage.Resources>
-        <ResourceDictionary>
-            <converters:IntToDoubleProgressConverter x:Key="IntToDoubleProgressConverter" />
-            <converters:IsNotEmptyStringConverter x:Key="IsNotEmptyStringConverter" />
-            <converters:InverseBoolConverter x:Key="InverseBoolConverter" />
-            <converters:PercentageToFontSizeConverter x:Key="PercentageToFontSizeConverter" />
-            <converters:PriorityToColorConverter x:Key="PriorityToColorConverter" />
-            <converters:AvailabilityToStringConverter x:Key="AvailabilityToStringConverter" />
-        </ResourceDictionary>
+        <converters:NumberToProgressConventer x:Key="NumberToProgressConventer"/>
+        <converters:TextToBoolConverter x:Key="TextToBoolConverter"/>
+        <converters:CheckedToEnabledConverter x:Key="CheckedToEnabledConverter"/>
+        <converters:SliderToFontSizeConverter x:Key="SliderToFontSizeConverter"/>
+        <converters:PickerToColorConverter x:Key="PickerToColorConverter"/>
+        <converters:BoolToAvaibilityConverter x:Key="BoolToAvaibilityConverter"/>
     </ContentPage.Resources>
+
     <ScrollView>
-        <VerticalStackLayout Spacing="25" Padding="30">
-            <VerticalStackLayout Spacing="10">
-                <Label Text="1. Pakowanie przesyłek" FontAttributes="Bold" />
-                <Stepper x:Name="PrzesylkiStepper" Minimum="0" Maximum="20" Value="0" Increment="1" />
-                <Label Text="{Binding Source={x:Reference PrzesylkiStepper}, Path=Value, StringFormat='Liczba przesyłek: {0:F0}'}" />
-                <ProgressBar Progress="{Binding Source={x:Reference PrzesylkiStepper}, Path=Value, Converter={StaticResource IntToDoubleProgressConverter}}" />
+        <VerticalStackLayout>
+            <VerticalStackLayout Margin="10">
+                <Label Text="Zadanie 1" FontSize="20" Margin="0,0,0,20"/>
+                <Label Text="Ilość paczek"/>
+                <Stepper Maximum="20"
+                         Minimum="0"
+                         Value="0"
+                         x:Name="parcelsStepper"/>
+                <Label Text="{Binding Value, Source={x:Reference parcelsStepper}}"/>
+                <ProgressBar Progress="{Binding Value, Source={x:Reference parcelsStepper}, Converter={x:StaticResource NumberToProgressConventer}}"
+                             ProgressColor="Lime"
+                             WidthRequest="400"
+                             HorizontalOptions="Start"/>
             </VerticalStackLayout>
-            <BoxView HeightRequest="1" Color="LightGray" />
-            <VerticalStackLayout Spacing="10">
-                <Label Text="2. Formularz zgłoszenia usterki" FontAttributes="Bold" />
-                <Editor x:Name="UsterkaEditor" Placeholder="Wpisz opis usterki..." HeightRequest="80" />
-                <Button Text="Wyślij zgłoszenie" 
-                        IsEnabled="{Binding Source={x:Reference UsterkaEditor}, Path=Text, Converter={StaticResource IsNotEmptyStringConverter}}" />
+
+            <VerticalStackLayout Margin="10">
+                <Label Text="Zadanie 2" FontSize="20" Margin="0,0,0,20"/>
+                <Label Text="Opis usterki"/>
+                <Editor Placeholder="Wpisz opis usterki..."
+                        WidthRequest="400"
+                        HorizontalOptions="Start"
+                        x:Name="issueEditor"/>
+                <Button Text="Wyślij zgłoszenie"
+                        WidthRequest="400"
+                        HorizontalOptions="Start"
+                        IsEnabled="{Binding Text, Source={x:Reference issueEditor}, Converter={x:StaticResource TextToBoolConverter}}"/>
             </VerticalStackLayout>
-            <BoxView HeightRequest="1" Color="LightGray" />
-            <VerticalStackLayout Spacing="10">
-                <Label Text="3. Wybór adresu dostawy" FontAttributes="Bold" />
-                <Label Text="Przykładowy zapisany adres: ul. Kwiatowa 5, 00-950 Warszawa" />
-                <HorizontalStackLayout Spacing="10">
-                    <CheckBox x:Name="UzyjZapisanegoCheckBox" IsChecked="True" />
-                    <Label Text="Użyj zapisanego adresu" VerticalOptions="Center" />
+
+            <VerticalStackLayout Margin="10">
+                <Label Text="Zadanie 3" FontSize="20" Margin="0,0,0,20"/>
+                <Label Text="Zapisany adres dostawy:"
+                       FontAttributes="Bold"/>
+                <Label Text="Niska 6, Kielce 25-317"
+                       x:Name="storedAddressLabel"/>
+                <HorizontalStackLayout>
+                    <CheckBox x:Name="useStoredAddressCheckBox"
+                              IsChecked="True"
+                              VerticalOptions="Center"/>
+                    <Label Text="Użyj zapisanego adresu" VerticalOptions="Center"/>
                 </HorizontalStackLayout>
-                <Editor Placeholder="Wpisz inny adres..." HeightRequest="60"
-                        IsVisible="{Binding Source={x:Reference UzyjZapisanegoCheckBox}, Path=IsChecked, Converter={StaticResource InverseBoolConverter}}" />
+                <Label Text="Wpisz inny adres dostawy:"/>
+                <Editor x:Name="customAddressEditor"
+                        Placeholder="Wpisz inny adres dostawy..."
+                        WidthRequest="400"
+                        IsEnabled="{Binding IsChecked, Source={x:Reference useStoredAddressCheckBox}, Converter={x:StaticResource CheckedToEnabledConverter}}"
+                        HorizontalOptions="Start"/>
             </VerticalStackLayout>
-            <BoxView HeightRequest="1" Color="LightGray" />
-            <VerticalStackLayout Spacing="10">
-                <Label Text="4. Dostosowanie wielkości tekstu" FontAttributes="Bold" />
-                <Slider x:Name="TextSlider" Minimum="50" Maximum="200" Value="100" />
-                <Label Text="Przykładowy tekst do skalowania" 
-                       FontSize="{Binding Source={x:Reference TextSlider}, Path=Value, Converter={StaticResource PercentageToFontSizeConverter}}" />
+
+            <VerticalStackLayout Margin="10">
+                <Label Text="Zadanie 4" FontSize="20" Margin="0,0,0,20"/>
+                <Label Text="Przykładowy tekst..."
+                       FontSize="{Binding Value, Source={x:Reference scaleSlider}, Converter={x:StaticResource SliderToFontSizeConverter}}"/>
+                <Slider x:Name="scaleSlider"
+                        WidthRequest="400"
+                        HorizontalOptions="Start"
+                        Minimum="50"
+                        Maximum="200"
+                        Value="100"/>
             </VerticalStackLayout>
-            <BoxView HeightRequest="1" Color="LightGray" />
-            <VerticalStackLayout Spacing="10">
-                <Label Text="7. Priorytet zgłoszenia" FontAttributes="Bold" />
-                <Picker x:Name="PriorytetPicker" SelectedIndex="0">
+
+            <VerticalStackLayout Margin="10">
+                <Label Text="Zadanie 5" FontSize="20" Margin="0,0,0,20"/>
+                <Label Text="Wybierz priorytet:"/>
+                <Picker x:Name="priorityPicker"
+                        SelectedIndex="0"
+                        WidthRequest="400"
+                        HorizontalOptions="Start">
                     <Picker.Items>
                         <x:String>Zwykły</x:String>
                         <x:String>Ważny</x:String>
                         <x:String>Pilny</x:String>
                     </Picker.Items>
                 </Picker>
-                <BoxView HeightRequest="30" WidthRequest="100" HorizontalOptions="Start"
-                         Color="{Binding Source={x:Reference PriorytetPicker}, Path=SelectedItem, Converter={StaticResource PriorityToColorConverter}}" />
+                <BoxView BackgroundColor="{Binding SelectedItem, Source={x:Reference priorityPicker}, Converter={x:StaticResource PickerToColorConverter}}"
+                         HeightRequest="100"
+                         WidthRequest="100"
+                         HorizontalOptions="Start"
+                         Margin="0,10,0,0"/>
             </VerticalStackLayout>
-            <BoxView HeightRequest="1" Color="LightGray" />
-            <VerticalStackLayout Spacing="10">
-                <Label Text="9. Dostępność książek w bibliotece" FontAttributes="Bold" />
-                <CollectionView x:Name="BooksCollection" HeightRequest="150">
+
+            <VerticalStackLayout Margin="10">
+                <Label Text="Zadanie 6" FontSize="20" Margin="0,0,0,20"/>
+                <CollectionView x:Name="booksCollectionView"
+                                ItemsSource="{Binding Library}"
+                                SelectedItem="{Binding SelectedBook, Mode=TwoWay}"
+                                SelectionMode="Single">
                     <CollectionView.ItemTemplate>
                         <DataTemplate>
-                            <HorizontalStackLayout Spacing="15" Padding="5">
-                                <Label Text="{Binding Title}" FontAttributes="Bold" VerticalOptions="Center" />
-                                <Label Text="{Binding IsAvailable, Converter={StaticResource AvailabilityToStringConverter}}" VerticalOptions="Center" />
-                            </HorizontalStackLayout>
-                        </DataTemplate>
+                            <Border StrokeShape="5"
+                                    BackgroundColor="LightGray"
+                                    Padding="8">
+                                    <VerticalStackLayout>
+                                        <Label Text="{Binding Title}"
+                                               FontAttributes="Bold"/>
+                                        <Label Text="{Binding IsAvaible, Converter={x:StaticResource BoolToAvaibilityConverter}}"
+                                               TextColor="Blue"/>
+                                    </VerticalStackLayout>
+                                </Border>
+                            </DataTemplate>
                     </CollectionView.ItemTemplate>
                 </CollectionView>
             </VerticalStackLayout>
