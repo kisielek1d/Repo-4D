@@ -1,0 +1,72 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:local="clr-namespace:PracticeConvertersMauiApp"
+             x:Class="PracticeConvertersMauiApp.MainPage">
+
+    <ContentPage.Resources>
+        <ResourceDictionary>
+            <local:ProgressConverter x:Key="ProgressConverter" />
+            <local:IsNotWhiteSpaceConverter x:Key="IsNotWhiteSpaceConverter" />
+            <local:InverseBoolConverter x:Key="InverseBoolConverter" />
+            <local:ZoomToFontSizeConverter x:Key="ZoomToFontSizeConverter" />
+            <local:PriorityToColorConverter x:Key="PriorityToColorConverter" />
+            <local:AvailabilityToTextConverter x:Key="AvailabilityToTextConverter" />
+        </ResourceDictionary>
+    </ContentPage.Resources>
+
+    <ScrollView>
+        <VerticalStackLayout Spacing="25" Padding="30">
+
+            <!-- 1. Pakowanie przesyłek -->
+            <Border StrokeThickness="1" Stroke="#ccc" Padding="15">
+                <VerticalStackLayout Spacing="10">
+                    <Label Text="1. Pakowanie przesyłek" FontAttributes="Bold" FontSize="16" />
+                    <Stepper x:Name="ShipmentStepper" Minimum="0" Maximum="20" Increment="1" Value="0" />
+                    <Label Text="{Binding Source={x:Reference ShipmentStepper}, Path=Value, StringFormat='Przygotowane przesyłki: {0:F0} / 20'}" />
+                    <ProgressBar Progress="{Binding Source={x:Reference ShipmentStepper}, Path=Value, Converter={StaticResource ProgressConverter}}" />
+                </VerticalStackLayout>
+            </Border>
+
+            <!-- 2. Formularz zgłoszenia usterki -->
+            <Border StrokeThickness="1" Stroke="#ccc" Padding="15">
+                <VerticalStackLayout Spacing="10">
+                    <Label Text="2. Formularz zgłoszenia usterki" FontAttributes="Bold" FontSize="16" />
+                    <Editor x:Name="FaultEditor" Placeholder="Wpisz opis usterki..." HeightRequest="80" />
+                    <Button Text="Wyślij zgłoszenie" 
+                            IsEnabled="{Binding Source={x:Reference FaultEditor}, Path=Text, Converter={StaticResource IsNotWhiteSpaceConverter}}" />
+                </VerticalStackLayout>
+            </Border>
+
+            <!-- 3. Wybór adresu dostawy -->
+            <Border StrokeThickness="1" Stroke="#ccc" Padding="15">
+                <VerticalStackLayout Spacing="10">
+                    <Label Text="3. Wybór adresu dostawy" FontAttributes="Bold" FontSize="16" />
+                    <Label Text="Zapisany adres: ul. Przykładowa 12/3, 00-001 Warszawa" />
+                    <HorizontalStackLayout Spacing="8">
+                        <CheckBox x:Name="UseSavedAddressCheckBox" IsChecked="True" VerticalOptions="Center" />
+                        <Label Text="Użyj zapisanego adresu" VerticalOptions="Center" />
+                    </HorizontalStackLayout>
+                    <Editor x:Name="NewAddressEditor" 
+                            Placeholder="Wpisz inny adres..." 
+                            HeightRequest="80"
+                            IsVisible="{Binding Source={x:Reference UseSavedAddressCheckBox}, Path=IsChecked, Converter={StaticResource InverseBoolConverter}}" />
+                </VerticalStackLayout>
+            </Border>
+
+            <!-- 4. Dostosowanie wielkości tekstu -->
+            <Border StrokeThickness="1" Stroke="#ccc" Padding="15">
+                <VerticalStackLayout Spacing="10">
+                    <Label Text="4. Dostosowanie wielkości tekstu" FontAttributes="Bold" FontSize="16" />
+                    <Slider x:Name="ZoomSlider" Minimum="50" Maximum="200" Value="100" />
+                    <Label x:Name="ScaledLabel" 
+                           Text="Przykładowy tekst podglądu" 
+                           FontSize="{Binding Source={x:Reference ZoomSlider}, Path=Value, Converter={StaticResource ZoomToFontSizeConverter}}" />
+                </VerticalStackLayout>
+            </Border>
+
+            <!-- 7. Priorytet zgłoszenia -->
+            <Border StrokeThickness="1" Stroke="#ccc" Padding="15">
+                <VerticalStackLayout Spacing="10">
+                    <Label Text="7. Priorytet zgłoszenia" FontAttributes="Bold" FontSize="16" />
+                    <Picker x:Name="PriorityPicker" Title="Wybierz pri
